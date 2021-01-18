@@ -122,4 +122,46 @@ Ngoài ra bạn có thể tùy chọn việc xử lý job trên Queue nào, và 
 ```
 NewJob::dispatch()->onQueue('processing')->onConnection('sqs');
 ```
+### Tạo các worker lắng nghe việc gọi job.
+Để lắng nghe các job trong Queue, bạn sử dụng command :
+```
+php artisan queue:work
+```
+Các tham số:
 
+--tries=3: Định nghĩa số lần xử lý job trước khi job bị fail.
+--timeout=30: Định nghĩa thời gian tối đa job có thể chạy trong queue
+--once: Định nghĩa worker chỉ lắng nghe và xử lý 1 job duy nhất.
+Bạn có thể truyền cụ thể driver mà worker này sẽ lắng nghe như : redis, sqs, ...
+--queue=name: Chỉ rõ tên queue mà worker sẽ nghe.
+Note:
+
+Worker là một process tồn tại lâu dài, nên trong quá trình deploy, nó sẽ không tự nhận biết và thích nghi với sự thay đổi của source code, vì vậy bạn cần restart nó trong quá trình deploy, bằng lệnh:
+```
+php artisan queue:restart
+```
+Sử dụng Supervisor để control nhiều worker.
+Cách cài đặt Supervisor bạn có thể tham khảo ở đây. Trên Linux, file cấu hình có supervisor được đặt ở thư mục /etc/supervisor/conf.d, bạn có thể tạo laravel-worker.conf để điều khiển queue:work:
+```
+[program:laravel-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php <đường dẫn tới artisan> queue:work redis --daemon --timeout=0 --tries=1
+autostart=true
+autorestart=true
+user=forge
+numprocs=8
+redirect_stderr=true
+stdout_logfile=/home/app/worker.log
+```
+Số process được control bởi supervisor định nghĩa ở: numprocs=8.
+
+Khởi động Supervisor:
+```
+sudo supervisorctl reread
+
+sudo supervisorctl update
+
+sudo supervisorctl start laravel-worker:*
+```
+### Tạm kết
+Vừa rùi mình đã giới thiệu về Queues trong Laravel được sử dụng như thế nào. Trong bài tiếp theo, mình sẽ chia sẻ ví dụ thực tế, vài problem và solution của mình. Hẹn gặp lại các bạn trong các bài viết tiếp theo.
