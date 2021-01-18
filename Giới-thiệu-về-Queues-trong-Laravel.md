@@ -68,5 +68,45 @@ Mặc định các Job trên queue được đặt trong thư mục app/Jobs, n�
 ```
 php artisan make:job NewJob
 ```
+Cấu trúc của class Job
+Sau khi sử dụng Artisan CLI, bạn sẽ có 1 file như sau
+```
+<?php
 
+namespace App\Jobs;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+
+class NewJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Create a new job instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+        // Process...
+    }
+}
+```
+Để có thể sử dụng Eloquent model trong job, SerializesModels được định nghĩa trong job, nó giúp bạn có thể sử dụng Eloquent model một cách động bộ hoặc không, khi job được xử lý.
+
+Hàm handle() đượcc gọi khi job được xử lý trong queue.
 
