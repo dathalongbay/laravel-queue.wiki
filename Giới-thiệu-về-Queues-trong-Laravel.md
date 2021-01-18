@@ -1,3 +1,4 @@
+# https://viblo.asia/p/gioi-thieu-ve-queues-trong-laravel-gAm5yqgD5db
 Trong cuộc sống, bạn sẽ thường gặp phải những tình huống phải triển khai nhiều công việc đồng thời, và dân gian thường nói rằng: Việc dễ thì làm trước, khó làm sau. Queue của Laravel được xây dựng như vậy, Queue giúp chúng ta phân phối các task, cân bằng không gây trì trệ cho các task sắp tới.  
 
 Queue của Laravel cung cấp cho chúng ta đa dạng các across api khác nhau như: Beastalk, Amazon sqs, Redis,... Queue cho phép hoãn lại các task tiêu thụ nhiều thời gian, ví dụ như gửi mail, giúp tăng tốc độ phản hồi cho ứng dụng web.  
@@ -37,4 +38,12 @@ Trong file config/queue.php, chứa các lựa chọn connection với Queues. C
             'block_for' => null,
         ],
     ],
+```
+### Điều kiện tiên quyết
+### Sử dụng Queues với Database.
+Để sử dụng Queues với Database bạn cần tạo bảng để lưu giữ jobs. Laravel đã xây dựng sẵn command để tạo tự động bảng trong DB. Bạn chỉ cần chạy command
+```
+php artisan queue:table
+
+php artisan migrate
 ```
