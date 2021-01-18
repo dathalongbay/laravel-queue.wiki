@@ -109,4 +109,17 @@ class NewJob implements ShouldQueue
 Để có thể sử dụng Eloquent model trong job, SerializesModels được định nghĩa trong job, nó giúp bạn có thể sử dụng Eloquent model một cách động bộ hoặc không, khi job được xử lý.
 
 Hàm handle() đượcc gọi khi job được xử lý trong queue.
+### Dispatch job
+Mặc định, job có thể gọi tới hàm static dispatch(), ở bất kỳ đâu để đẩy job vào queue, các tham số được truyeèn vào hàm dispatch() được định nghĩa ở constructor().
+```
+NewJob::dispatch();
+```
+Nếu bạn cần trì hoãn việc thực hiện job trong queue, bạn có thể sử dụng hàm delay():
+```
+NewJob::dispatch()->delay(now()->addMinutes(10));
+```
+Ngoài ra bạn có thể tùy chọn việc xử lý job trên Queue nào, và sử dụng DB nào bằng hàm onConnection() và onQueue():
+```
+NewJob::dispatch()->onQueue('processing')->onConnection('sqs');
+```
 
