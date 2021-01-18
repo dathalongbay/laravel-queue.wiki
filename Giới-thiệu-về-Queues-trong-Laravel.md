@@ -47,3 +47,26 @@ php artisan queue:table
 
 php artisan migrate
 ```
+### Sử dụng Queues với Redis.
+Cấu hình để sử dụng với Redis DB, bạn cần sửa trong config/queue.php. Nếu Redis của bạn sử dụng 1 Redis Cluster, tên của Queues phải có key hash tag, nó bắt buộc để đảm bảo rằng tất cả Redis key cho các cụm queue được đặt cùng vị trí của hash.
+```
+'redis' => [
+    'driver' => 'redis',
+    'connection' => 'default',
+    'queue' => '{default}',
+    'retry_after' => 90,
+],
+```
+### Ngoài ra
+Ngoài ra bạn cần cài thêm các package:
+
+Amazon SQS: aws/aws-sdk-php ~3.0
+Beanstalkd: pda/pheanstalk ~3.0
+Redis: predis/predis ~1.0
+### Tạo Job
+Mặc định các Job trên queue được đặt trong thư mục app/Jobs, nó sẽ được tạo mặc định khi bạn chạy command make:job. Để tạo 1 job bằng Artisan CLI bạn chạy lệnh:
+```
+php artisan make:job NewJob
+```
+
+
